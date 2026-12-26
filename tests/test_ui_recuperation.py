@@ -43,7 +43,12 @@ from mountain_perf.analyse.tables import Tables
 from mountain_perf.analyse.window import data_span
 from mountain_perf.config import data_dir
 from mountain_perf.schemas.processed import DayRow
-from mountain_perf.ui.piste import CHOICE_WIDGET
+from mountain_perf.ui.piste import (
+    CHOICE_WIDGET,
+    RANGE_FIRST_KEY,
+    RANGE_LAST_KEY,
+    WINDOW_KEY,
+)
 from mountain_perf.ui.recuperation import (
     COLORS,
     MEASURES_CAPTION,
@@ -61,7 +66,7 @@ MEASURE_TITLES = [
     "Sommeil mesuré (h)",
     "Stress de la nuit",
     "Respiration de la nuit (resp./min)",
-    "SpO2 de la nuit (%) ; 56 nuits sans valeur sur la période",
+    "SpO2 de la nuit (%) ; 56 nuits sans valeur sur la Fenêtre",
 ]
 VALUE_SUFFIXES = (
     "-valeurs-pleines",
@@ -288,7 +293,7 @@ def test_an_empty_panel_says_so_and_keeps_the_margin(base: Tables) -> None:
     chart = page_specs(_view(base))[6]
     assert (
         chart["title"]["text"]
-        == "SpO2 de la nuit (%) ; 56 nuits sans valeur sur la période"
+        == "SpO2 de la nuit (%) ; 56 nuits sans valeur sur la Fenêtre"
     )
     names = [layer["name"] for layer in chart["layer"]]
     assert "night_spo2-axe-vide" in names
@@ -345,6 +350,24 @@ def test_an_empty_table_is_said(base: Tables) -> None:
     assert [caption.value for caption in at.caption] == [
         "Données au 21/05/2000 à 21 h 15 (heure de Paris). Exploratoire : aucune "
         "alerte, aucun verdict."
+    ]
+    assert not at.get("vega_lite_chart")
+
+
+def test_s1_a_window_without_any_day_is_said(base: Tables) -> None:
+    """S1 du brief AN4-2b : des montées plus récentes que le dernier jour de ``jours``
+    (celles de base, en 2024), une plage entre les deux : la page le dit et s'arrête,
+    sans graphique vide."""
+    _written(base)
+    at = AppTest.from_function(_recovery, default_timeout=TIMEOUT_S)
+    at.session_state[WINDOW_KEY] = "plage"
+    at.session_state[RANGE_FIRST_KEY] = date(2000, 5, 22)
+    at.session_state[RANGE_LAST_KEY] = date(2000, 6, 30)
+    at.run()
+    assert not at.exception
+    assert [info.value for info in at.info] == [
+        "La Fenêtre ne contient aucun jour de la table jours, qui va du 03/01/2000 au "
+        "21/05/2000 : choisir une autre Fenêtre."
     ]
     assert not at.get("vega_lite_chart")
 
@@ -487,7 +510,7 @@ def test_empty_activity_and_garmin_charts_say_so(base: Tables) -> None:
             f"{prefix}-axe-vide",
             f"{prefix}-vide",
         ]
-    assert _sentence(charts[-2]) == "Aucune activité sur la période"
+    assert _sentence(charts[-2]) == "Aucune activité sur la Fenêtre"
 
 
 def _sentence(chart: Mapping[str, Any]) -> str | None:
@@ -512,9 +535,9 @@ def test_a_chart_with_nothing_to_draw_is_empty(base: Tables) -> None:
         }
     )
     durations, loads, garmin = _charts(_view(base, rows=rows))[-3:]
-    assert _sentence(durations) == "Aucune durée d'activité sur la période"
+    assert _sentence(durations) == "Aucune durée d'activité sur la Fenêtre"
     assert _sentence(loads) is None
-    assert _sentence(garmin) == "Pas de HRV selon Garmin sur la période"
+    assert _sentence(garmin) == "Pas de HRV selon Garmin sur la Fenêtre"
 
 
 def test_no_layer_without_data(base: Tables) -> None:
@@ -627,7 +650,7 @@ def test_the_empty_panel_sentence_is_written(base: Tables) -> None:
         if layer["name"].endswith("-panneau-vide")
     ]
     assert sentences == [
-        "SpO2 de la nuit (%) : aucune valeur ni normale sur la période"
+        "SpO2 de la nuit (%) : aucune valeur ni normale sur la Fenêtre"
     ]
 
 
@@ -893,7 +916,7 @@ def test_the_recovery_page_says_what_the_annex_says(base: Tables) -> None:
         "bord ; trait gris en pied, pas de valeur. Normale : trait plein, en pointillé "
         "quand sa fenêtre mêle l'avant et l'après d'une rupture (trait vertical) ou "
         "d'un jour incertain (fond gris) ; un repère et un trait vertical seuls : une "
-        "normale isolée (un seul jour de son segment sur la période). Sur la SpO2 "
+        "normale isolée (un seul jour de son segment sur la Fenêtre). Sur la SpO2 "
         "de la nuit, un trait gris sur toute la hauteur marque aussi chaque nuit sans "
         "valeur, et le titre en donne le compte.",
         "Charge : point plein, la somme des charges selon Garmin ; point creux, une "
@@ -1023,7 +1046,7 @@ def test_s1_the_nights_without_value_on_the_spo2_panel() -> None:
     assert layer["data"] == foot["data"]
     assert layer["encoding"]["tooltip"] == foot["encoding"]["tooltip"]
     assert chart["title"]["text"] == (
-        "SpO2 de la nuit (%) ; 3 nuits sans valeur sur la période"
+        "SpO2 de la nuit (%) ; 3 nuits sans valeur sur la Fenêtre"
     )
 
 
@@ -1035,7 +1058,7 @@ def test_s1_without_uncertain_day_the_layer_is_first() -> None:
 def test_s1_bis_one_night_without_value() -> None:
     chart = measure_spec(_fake_view(), _panel(["plein", "pied", "plein"]))
     assert chart["title"]["text"] == (
-        "SpO2 de la nuit (%) ; 1 nuit sans valeur sur la période"
+        "SpO2 de la nuit (%) ; 1 nuit sans valeur sur la Fenêtre"
     )
     (layer,) = _named(chart, MISSING_SUFFIX)
     assert len(layer["data"]["values"]) == 1
@@ -1072,8 +1095,8 @@ def test_s5_an_empty_spo2_panel_counts_without_a_layer() -> None:
     chart = measure_spec(_fake_view(), _panel(["pied", "pied"], empty=True))
     assert not _named(chart, MISSING_SUFFIX)
     assert chart["title"]["text"] == (
-        "SpO2 de la nuit (%) ; 2 nuits sans valeur sur la période"
+        "SpO2 de la nuit (%) ; 2 nuits sans valeur sur la Fenêtre"
     )
     assert _sentence(chart) == (
-        "SpO2 de la nuit (%) : aucune valeur ni normale sur la période"
+        "SpO2 de la nuit (%) : aucune valeur ni normale sur la Fenêtre"
     )

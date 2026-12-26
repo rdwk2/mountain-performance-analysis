@@ -1,5 +1,6 @@
 """Des tables inventées pour le modèle de la montée (AN4-2a) : le monde E du brief
-(``ascent_world.csv``, 16 sorties, 32 montées) et des mondes exacts pour les
+(``ascent_world.csv``, 16 sorties, 32 montées), le monde F du brief AN4-2b
+(``ascent_steps_world.csv``, 20 sorties, 44 montées) et des mondes exacts pour les
 propriétés, dont les montées suivent ``y = s_j + β·x + g·D + λ·A + rho·I`` (plus un
 bruit, d'une graine fixe, quand on le demande). Aucune donnée réelle (règle 1)."""
 
@@ -21,6 +22,12 @@ WORLD_E = Path(__file__).with_name("ascent_world.csv")
 
 WORLD_E_LAST_DAY = date(2001, 5, 6)
 """Le dernier jour des données du monde E (aucune ligne de ``jours``)."""
+
+WORLD_F = Path(__file__).with_name("ascent_steps_world.csv")
+"""L'annexe F du brief AN4-2b, copiée telle quelle."""
+
+WORLD_F_LAST_DAY = date(2001, 5, 19)
+"""Le dernier jour des données du monde F (aucune ligne de ``jours``)."""
 
 
 def ascent_climb(
@@ -54,12 +61,12 @@ def ascent_climb(
     )
 
 
-def world_e_tables() -> Tables:
-    """Les tables du monde E : une activité par sortie, une montée par ligne, sans
-    ligne de ``jours``."""
+def _read_world(path: Path) -> Tables:
+    """Les tables du monde écrit dans ``path`` : une activité par sortie, une montée
+    par ligne, sans ligne de ``jours``."""
     activities: dict[str, ActivityRow] = {}
     climbs: list[ClimbRow] = []
-    with WORLD_E.open(encoding="utf-8", newline="") as stream:
+    with path.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
             ref = row["activity_ref"]
             day = date.fromisoformat(row["day"])
@@ -81,6 +88,17 @@ def world_e_tables() -> Tables:
                 )
             )
     return q2_tables(list(activities.values()), climbs)
+
+
+def world_e_tables() -> Tables:
+    """Les tables du monde E."""
+    return _read_world(WORLD_E)
+
+
+def world_f_tables() -> Tables:
+    """Les tables du monde F (AN4-2b) : deux appareils, des altitudes sur quatre
+    tranches de 500 m."""
+    return _read_world(WORLD_F)
 
 
 EXACT_FIRST = date(2001, 1, 5)

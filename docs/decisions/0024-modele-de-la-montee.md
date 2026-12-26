@@ -144,3 +144,42 @@ données réelles. Option A : les fenêtres minces ne portent pas la structure.
   états.
 - À revoir : `τ_β` et `τ_g` selon la longueur de la Fenêtre, le poids du jour, le terme
   `δ`, deux activités le même jour (`BACKLOG`).
+
+## AN4-2b — la page « Montée » (2026-11-26)
+
+La page lit le modèle tel qu'il est écrit plus haut ; elle ajoute les tranches
+d'altitude de G6, et fixe ce que montre chaque graphique.
+
+**Les tranches d'altitude** (`analyse/ascent/altitude.py`). Une tranche de 500 m :
+`k = ⌊2·A⌋` (A en km), de `500·k` à `500·(k + 1)` m. Sur les sorties à deux montées ou
+plus de toute l'histoire, une tranche passe quand trois sorties au moins y ont une
+montée et une autre hors d'elle ; la règle se répète, les montées des tranches
+écartées retirées, jusqu'à ce qu'aucune tranche ne sorte. Deux tranches au moins, ou
+« données insuffisantes ». La référence : la tranche de l'altitude de référence, si
+elle passe ; sinon celle qui a le plus de montées (la plus basse à égalité).
+L'ajustement : celui de l'étage 1 dans la sortie, où l'altitude entre par les
+indicatrices des tranches (sauf la référence) au lieu de `λ·A` ; l'écart de chaque
+tranche à la référence, son intervalle CR2 par sortie aux degrés de Bell-McCaffrey.
+Rien de neuf dans `inference/`.
+
+**Les points.** Sur G1 et G2, les montées de la Fenêtre avec leur VAM mesurée ; au
+survol, la VAM ramenée au D+ et au régime de référence, et à l'altitude de référence
+quand λ est estimé. Sur G6, les montées des sorties à deux montées ou plus de la
+Fenêtre, l'effet de la sortie retiré (avec la valeur de λ, même quand elle n'est pas
+estimée), posées au niveau de la Fenêtre ; quand la Fenêtre n'a aucune sortie, la
+droite et les tranches sont posées au niveau moyen de toute l'histoire.
+
+**G1.** Chaque jour de la Fenêtre, l'étage 3 à la FC de référence et aux deux
+quartiles ; un jour sans valeur est un trou ; `τ` de `habitual_speed` sur `N`, dit
+« par défaut » ou « estimé ». **G2.** La courbe de l'étage 2 ; l'effet de la FC lu
+sur l'intervalle de β − 1 par les trois lectures de la charte, `δ` = 0,25 (pour une FC
+plus haute de 10 %, 0,25 sur β change la VAM d'environ 2,4 %) ; la couleur de la tendance en
+trois états : en hausse, en baisse (l'intervalle à 95 % exclut 0), pas de tendance
+lisible. **G6.** La droite de λ et sa bande, les tranches et leurs intervalles, les
+points. Quand λ est « données insuffisantes », la droite n'est pas tracée, son état
+est dit, et les tranches et les points se tracent quand même : leurs intervalles,
+larges sous peu de sorties, le disent.
+
+Les valeurs (`δ`, 500 m, trois sorties) sont des choix de lecture, essayés par la
+conception sur des mondes inventés (part des écarts hors de leur intervalle proche de
+5 %), jamais sur des données réelles.

@@ -80,7 +80,7 @@ MEASURES_CAPTION = (
     "trait gris en pied, pas de valeur. Normale : trait plein, en pointillé quand sa "
     "fenêtre mêle l'avant et l'après d'une rupture (trait vertical) ou d'un jour "
     "incertain (fond gris) ; un repère et un trait vertical seuls : une normale isolée "
-    "(un seul jour de son segment sur la période). Sur la SpO2 de la nuit, un trait "
+    "(un seul jour de son segment sur la Fenêtre). Sur la SpO2 de la nuit, un trait "
     "gris sur toute la hauteur marque aussi chaque nuit sans valeur, et le titre en "
     "donne le compte."
 )
@@ -266,8 +266,8 @@ def _missing_title(title: str, count: int) -> str:
     if count == 0:
         return title
     if count == 1:
-        return f"{title} ; 1 nuit sans valeur sur la période"
-    return f"{title} ; {count} nuits sans valeur sur la période"
+        return f"{title} ; 1 nuit sans valeur sur la Fenêtre"
+    return f"{title} ; {count} nuits sans valeur sur la Fenêtre"
 
 
 def measure_spec(view: Any, panel: Any, *, labels: bool = False) -> dict[str, Any]:
@@ -384,7 +384,7 @@ def measure_spec(view: Any, panel: Any, *, labels: bool = False) -> dict[str, An
         ]
     else:
         layers += _empty(
-            p, f"{panel.title} : aucune valeur ni normale sur la période", PANEL_HEIGHT
+            p, f"{panel.title} : aucune valeur ni normale sur la Fenêtre", PANEL_HEIGHT
         )
     layers.append(
         _layer(
@@ -445,7 +445,7 @@ def durations_spec(view: Any) -> dict[str, Any]:
     title = "Activité du jour, par famille (h)"
     if not view.durations:
         layers = _empty(
-            "durees", "Aucune durée d'activité sur la période", NARROW_HEIGHT
+            "durees", "Aucune durée d'activité sur la Fenêtre", NARROW_HEIGHT
         )
         return _chart(view, title, NARROW_HEIGHT, layers, labels=False)
     layer = _layer(
@@ -485,7 +485,7 @@ def loads_spec(view: Any) -> dict[str, Any]:
     """La charge selon Garmin (U12)."""
     title = "Charge selon Garmin"
     if not view.loads:
-        layers = _empty("charge", "Aucune activité sur la période", NARROW_HEIGHT)
+        layers = _empty("charge", "Aucune activité sur la Fenêtre", NARROW_HEIGHT)
         return _chart(view, title, NARROW_HEIGHT, layers, labels=True)
     tooltip = _tooltip(
         ("Jour", "Charge", "Activités", "Sans charge", "Autres activités", "Sans durée")
@@ -526,7 +526,7 @@ def garmin_spec(view: Any) -> dict[str, Any]:
     """La HRV selon Garmin (U13), à part, par suites de jours consécutifs."""
     if not view.garmin_hrv:
         layers = _empty(
-            "garmin", "Pas de HRV selon Garmin sur la période", PANEL_HEIGHT
+            "garmin", "Pas de HRV selon Garmin sur la Fenêtre", PANEL_HEIGHT
         )
         return _chart(view, _GARMIN_TITLE, PANEL_HEIGHT, layers, labels=True)
     color = COLORS["garmin"]
@@ -573,7 +573,7 @@ def page_specs(view: Any) -> list[dict[str, Any]]:
 def recuperation_page() -> None:
     """La page « récupération » (U15)."""
     from mountain_perf.analyse.parquet import ProcessedError
-    from mountain_perf.analyse.recovery import data_at, recovery_view
+    from mountain_perf.analyse.recovery import data_at, days_in_window, recovery_view
     from mountain_perf.analyse.window import data_span
 
     st.title("Récupération")
@@ -601,6 +601,13 @@ def recuperation_page() -> None:
         return
     if window is None:
         st.info(EMPTY_RANGE)
+        return
+    if days_in_window(tables.days, window) == 0:
+        st.info(
+            "La Fenêtre ne contient aucun jour de la table jours, qui va du "
+            f"{tables.days[0].day:%d/%m/%Y} au {tables.days[-1].day:%d/%m/%Y} : "
+            "choisir une autre Fenêtre."
+        )
         return
     view = recovery_view(tables.days, tables.provenance, window=window)
     st.caption(f"Du {view.first_day:%d/%m/%Y} au {view.last_day:%d/%m/%Y}.")

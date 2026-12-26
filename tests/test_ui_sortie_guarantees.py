@@ -376,8 +376,8 @@ def test_the_two_charts_in_full() -> None:
 def test_the_page_line_of_pages() -> None:
     """La ligne de ``PAGES`` du § 6.5 : ``st.Page(outing_page, title="Sortie",
     url_path="sortie")``, après la projection, puis la page « La fenêtre » (OG-UI) ;
-    puis les deux pages de la piste analyse (AN2-3, annexe A.6), « Récupération » et
-    « Q1 », et la page « Q2 » (AN3-5)."""
+    puis les pages de la piste analyse : « Récupération » et « Q1 » (AN2-3, annexe
+    A.6), « Montée » entre elles (AN4-2b), et « Q2 » (AN3-5)."""
     tree = ast.parse(APP.read_text(encoding="utf-8"))
     pages = [
         node
@@ -398,6 +398,7 @@ def test_the_page_line_of_pages() -> None:
         ("outing_page", {"title": "Sortie", "url_path": "sortie"}),
         ("window_page", {"title": "La fenêtre", "url_path": "fenetre"}),
         ("recuperation_page", {"title": "Récupération", "url_path": "recuperation"}),
+        ("montee_page", {"title": "Montée", "url_path": "montee"}),
         ("q1_page", {"title": "Q1", "url_path": "q1"}),
         ("q2_page", {"title": "Q2", "url_path": "q2"}),
     ]

@@ -89,3 +89,17 @@ COLOUR_MAX_DAYS: Final = 120
 
 HR_BOUNDS_CENTILES: Final[tuple[int, int]] = (5, 95)
 """Centiles des FC de la Fenêtre qui bornent la courbe de G2 (rdw, 2026-11-22, Q-88)."""
+
+STEP_KM: Final = 0.5
+"""La largeur d'une tranche d'altitude de G6, en km (rdw, 2026-11-26, Q-121)."""
+
+MIN_STEP_SORTIES: Final = 3
+"""Sorties minimales qui portent une tranche : une montée dedans, une autre hors d'elle
+(rdw, 2026-11-26, Q-121)."""
+
+BETA_DELTA: Final = 0.25
+"""Le plus petit écart utile de β − 1, pour les trois lectures de G2 (rdw, 2026-11-26,
+Q-123)."""
+
+N_DAYS_CHOICES: Final[tuple[int, ...]] = (28, 56, 90)
+"""Les valeurs de ``N``, en jours, au choix sur la page (rdw, 2026-11-23, Q-110)."""

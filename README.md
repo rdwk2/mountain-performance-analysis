@@ -51,7 +51,7 @@ modèle que s'il fait baisser l'erreur mesurée, ou avec une justification écri
 
 `just ui` lance une appli Streamlit locale sur le dossier des données (`MPA_DATA_DIR`), à
 ouvrir sur `http://localhost:8501` : le serveur n'écoute que la machine, sans télémétrie. Elle ne calcule rien : ce qu'elle
-montre vient des fonctions mêmes de `mperf` et de la bibliothèque. Six pages :
+montre vient des fonctions mêmes de `mperf` et de la bibliothèque. Sept pages :
 
 - **projection** : un préparé (un GPX) et une courbe (à l'origine de la course par
   défaut, sur une plage de dates, ou un fichier) donnent le profil avec les passages,
@@ -67,6 +67,10 @@ montre vient des fonctions mêmes de `mperf` et de la bibliothèque. Six pages :
   l'activité du jour, sur la Fenêtre choisie dans la barre latérale (28, 56 ou 90
   jours, tout l'historique ou une plage de dates ; 56 jours par défaut) ;
   exploratoire : aucune alerte, aucun verdict ;
+- **Montée** (piste analyse) : la VAM à FC égale au fil des jours, la VAM selon la
+  FC et ce qui change avec l'altitude, sur la même Fenêtre, d'après le modèle de la
+  montée ; sur chaque graphique, la courbe principale avec sa bande ponctuelle à
+  95 %, et des montées en points ; exploratoire, sans verdict ;
 - **Q1** : la dernière figure écrite par `just q1`, telle quelle, avec sa date ;
 - **Q2** : le dernier résultat écrit par `just q2` : la lecture principale et ses
   intervalles, les mises en garde de sa puissance, la figure, le tableau des
@@ -162,7 +166,7 @@ dans [les pages des commandes](docs/commandes/README.md).
   montée et la demi-heure de FC la plus basse du jour (AN3-3a), le code de Q2, sa
   puissance et ses essais (AN3-3b), sa page (AN3-5). AN4 (les tableaux de bord)
   commencée : la Fenêtre commune des pages de la piste (AN4-1), la bibliothèque du
-  modèle de la montée, sans page encore (AN4-2a).
+  modèle de la montée (AN4-2a) et sa page, « Montée » (AN4-2b).
 
 Le détail, jalon par jalon : [`docs/ROADMAP.md`](docs/ROADMAP.md).
 

@@ -10,6 +10,10 @@ VAM à FC égale, en trois étages, pour les pages de la piste (AN4-2b, AN4-3).
 3. **L'étage 3, le jour** (``daily.py``) : le niveau des ``N`` derniers jours, lu à la
    dernière sortie, pente rétrécie, gelé après elle ; il ne lit que l'étage 1.
 
+Pour la page « Montée » (AN4-2b) : les tranches d'altitude de G6 (``altitude.py``), lues
+dans la sortie comme l'étage 1, et la vue de la page (``view.py``), ses points, ses
+courbes et ses phrases.
+
 Et la sélection des montées (``selection.py``), les références (``references.py``),
 la vitesse habituelle du niveau ``τ`` (``speed.py``), les états (``states.py``) et les
 constantes (``parameters.py``).
@@ -28,7 +32,8 @@ constantes (``parameters.py``).
 - Les intervalles sont à 95 % : la loi normale là où la variance est empruntée à
   l'étage 1 (étages 2 et 3), Student aux degrés de Bell-McCaffrey pour l'étage 1.
 - Les objets rendus sont des ``dataclass(frozen=True)`` de nombres, de dates, de
-  tuples et d'enums, jamais un tableau de numpy.
+  tuples et d'enums, jamais un tableau de numpy ; la vue rend aussi des textes et des
+  enregistrements, ``Mapping`` de nombres, de textes, de booléens et de ``None``.
 - Un état n'est pas une exception : une estimation impossible rend
   :class:`~mountain_perf.analyse.ascent.states.Unavailable` ;
   :class:`~mountain_perf.analyse.ascent.states.AscentError` (une ``ValueError``) ne

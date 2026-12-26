@@ -121,6 +121,12 @@ def _recovery() -> None:
     recuperation_page()
 
 
+def _montee() -> None:
+    from mountain_perf.ui.montee import montee_page
+
+    montee_page()
+
+
 def _q1() -> None:
     from mountain_perf.ui.q1 import q1_page
 
@@ -138,26 +144,51 @@ Q2_NO_RESULT = (
 )
 """L'information de la page « Q2 » sans résultat (§ 6.2 du brief AN3-5)."""
 
+NO_INFO: dict[str, list[str]] = {name: [] for name in CHARACTER_NAMES}
+_NO_CLIMB_IN_THE_YEAR = (
+    "Pas assez de montées dans l'année écoulée : 0 montée(s) dans l'année écoulée, 2 "
+    "au moins."
+)
+_NO_MULTI_SORTIE = (
+    "Pas assez de sorties à deux montées ou plus pour lire l'effet de la FC : 0 "
+    "sorties à deux montées ou plus, 10 au moins."
+)
+MONTEE_INFOS: dict[str, list[str]] = {
+    "debutant": [_NO_CLIMB_IN_THE_YEAR],
+    "polyvalente": [_NO_MULTI_SORTIE],
+    "grimpeur": [_NO_MULTI_SORTIE],
+    "rouleur": [_NO_CLIMB_IN_THE_YEAR],
+    "moyen": [_NO_MULTI_SORTIE],
+}
+"""Les informations de la page « Montée », par profil, telles qu'elle les affiche
+(§ 9.1 du brief AN4-2b)."""
+
 
 @pytest.mark.parametrize("name", CHARACTER_NAMES)
 @pytest.mark.parametrize(
     ("page", "infos"),
-    [(_recovery, []), (_q1, []), (_q2, [Q2_NO_RESULT])],
-    ids=["recuperation", "q1", "q2"],
+    [
+        (_recovery, NO_INFO),
+        (_montee, MONTEE_INFOS),
+        (_q1, NO_INFO),
+        (_q2, {name: [Q2_NO_RESULT] for name in CHARACTER_NAMES}),
+    ],
+    ids=["recuperation", "montee", "q1", "q2"],
 )
 def test_the_piste_pages(
     name: str,
     page: Callable[[], None],
-    infos: list[str],
+    infos: dict[str, list[str]],
     tmp_path_factory: pytest.TempPathFactory,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Les pages récupération, Q1 et Q2 : la table et le journal existent, la figure
-    de Q1 aussi ; aucune exception, aucune erreur. Aucune information, sauf sur la
-    page Q2 : les profils de démo n'ont pas de résultat de Q2 (AN3-5), elle dit
-    comment en faire un."""
+    """Les pages récupération, Montée, Q1 et Q2 : la table et le journal existent, la
+    figure de Q1 aussi ; aucune exception, aucune erreur. Aucune information, sauf sur
+    la page Montée, qui dit selon le profil ce que l'étage 1 ne peut pas lire
+    (AN4-2b), et sur la page Q2 : les profils de démo n'ont pas de résultat de Q2
+    (AN3-5), elle dit comment en faire un."""
     _on(name, tmp_path_factory, monkeypatch)
     at = _app(page)
     assert not at.exception
     assert not at.error
-    assert [info.value for info in at.info] == infos
+    assert [info.value for info in at.info] == infos[name]

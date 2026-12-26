@@ -31,9 +31,9 @@ RUNS_BACKTEST_MODULES = (
     "mountain_perf.backtest.segments",
 )
 """Les modules purs de ``backtest/`` que ``runs.py`` peut importer (M5-2)."""
-PISTE_PAGES = ("recuperation.py", "q1.py", "q2.py", "piste.py")
+PISTE_PAGES = ("recuperation.py", "montee.py", "q1.py", "q2.py", "piste.py")
 """Les modules de la piste analyse (ses pages, et depuis AN4-1 ``piste.py``) (AN2-3,
-AN3-5, AN4-1), chemins sous ``ui/`` : eux seuls peuvent importer
+AN3-5, AN4-1, AN4-2b), chemins sous ``ui/`` : eux seuls peuvent importer
 ``mountain_perf.analyse``, et seulement dans leurs fonctions ;
 ``mountain_perf.backtest`` leur reste refusé."""
 
