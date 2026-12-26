@@ -24444,7 +24444,7 @@
    "width": "container",
    "height": 110,
    "title": {
-    "text": "SpO2 de la nuit (%) ; 86 nuits sans valeur sur la période",
+    "text": "SpO2 de la nuit (%) ; 86 nuits sans valeur sur la Fenêtre",
     "anchor": "start",
     "fontSize": 12,
     "fontWeight": "normal",
@@ -33662,7 +33662,7 @@
        "value": 55.0
       },
       "text": {
-       "value": "HRV de la nuit (ms) : aucune valeur ni normale sur la période"
+       "value": "HRV de la nuit (ms) : aucune valeur ni normale sur la Fenêtre"
       }
      }
     }
@@ -33752,7 +33752,7 @@
        "value": 55.0
       },
       "text": {
-       "value": "FC de repos (bpm) : aucune valeur ni normale sur la période"
+       "value": "FC de repos (bpm) : aucune valeur ni normale sur la Fenêtre"
       }
      }
     }
@@ -33842,7 +33842,7 @@
        "value": 55.0
       },
       "text": {
-       "value": "Sommeil mesuré (h) : aucune valeur ni normale sur la période"
+       "value": "Sommeil mesuré (h) : aucune valeur ni normale sur la Fenêtre"
       }
      }
     }
@@ -33932,7 +33932,7 @@
        "value": 55.0
       },
       "text": {
-       "value": "Stress de la nuit : aucune valeur ni normale sur la période"
+       "value": "Stress de la nuit : aucune valeur ni normale sur la Fenêtre"
       }
      }
     }
@@ -34022,7 +34022,7 @@
        "value": 55.0
       },
       "text": {
-       "value": "Respiration de la nuit (resp./min) : aucune valeur ni normale sur la période"
+       "value": "Respiration de la nuit (resp./min) : aucune valeur ni normale sur la Fenêtre"
       }
      }
     }
@@ -34112,7 +34112,7 @@
        "value": 55.0
       },
       "text": {
-       "value": "SpO2 de la nuit (%) : aucune valeur ni normale sur la période"
+       "value": "SpO2 de la nuit (%) : aucune valeur ni normale sur la Fenêtre"
       }
      }
     }
@@ -34202,7 +34202,7 @@
        "value": 35.0
       },
       "text": {
-       "value": "Aucune durée d'activité sur la période"
+       "value": "Aucune durée d'activité sur la Fenêtre"
       }
      }
     }
@@ -34292,7 +34292,7 @@
        "value": 35.0
       },
       "text": {
-       "value": "Aucune activité sur la période"
+       "value": "Aucune activité sur la Fenêtre"
       }
      }
     }
@@ -34382,7 +34382,7 @@
        "value": 55.0
       },
       "text": {
-       "value": "Pas de HRV selon Garmin sur la période"
+       "value": "Pas de HRV selon Garmin sur la Fenêtre"
       }
      }
     }

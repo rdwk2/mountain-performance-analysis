@@ -161,7 +161,7 @@ _TRACKING_WINDOW = 28.0
 
 @dataclass(frozen=True)
 class MeasurePanel:
-    """Le panneau d'une mesure : ses points (un par jour de la période), les suites de
+    """Le panneau d'une mesure : ses points (un par jour de la Fenêtre), les suites de
     sa normale, ses normales isolées, ses ruptures, et son étendue (``None`` : un
     panneau vide)."""
 
@@ -391,7 +391,7 @@ def _points(
 
 @dataclass
 class _Run:
-    """Une suite de la normale : ses jours (des indices de la période), son segment,
+    """Une suite de la normale : ses jours (des indices de la Fenêtre), son segment,
     si elle est à cheval."""
 
     days: list[int]
@@ -495,7 +495,7 @@ def _ribbons(
     rows: Sequence[DayRow], first: date | None, last: date | None
 ) -> tuple[Mapping[str, Any], ...]:
     """Les rubans du journal (V13) : les suites de toute la table, rognées à la
-    période."""
+    Fenêtre."""
     if first is None or last is None:
         return ()
     ribbons: list[dict[str, Any]] = []
@@ -610,6 +610,11 @@ def _garmin_hrv(rows: Sequence[DayRow]) -> tuple[Mapping[str, Any], ...]:
             }
         )
     return tuple(days)
+
+
+def days_in_window(rows: Sequence[DayRow], window: Window) -> int:
+    """Le nombre de lignes de ``rows`` dont le jour est dans ``window``."""
+    return len(within(rows, window, lambda row: row.day))
 
 
 def recovery_view(

@@ -40,6 +40,7 @@ from mountain_perf.analyse.recovery import (
     RecoveryView,
     _number,
     data_at,
+    days_in_window,
     legend,
     recovery_view,
 )
@@ -121,7 +122,7 @@ def _all_ill() -> tuple[DayRow, ...]:
     )
 
 
-def test_the_default_period_is_the_last_56_rows(base: Tables) -> None:
+def test_the_default_window_is_the_last_56_rows(base: Tables) -> None:
     assert DEFAULT_DAYS == 56
     view = _view(base)
     assert view.first_day == day_of(84)
@@ -408,7 +409,7 @@ def test_rows_that_are_not_consecutive_are_refused(base: Tables) -> None:
         recovery_view(tables.days, tables.provenance)
 
 
-def test_a_ribbon_cut_by_the_period_keeps_its_dates(base: Tables) -> None:
+def test_a_ribbon_cut_by_the_window_keeps_its_dates(base: Tables) -> None:
     rows = changed_world(
         {i: {"journal_types": (JournalEventType.ILLNESS,)} for i in range(80, 87)}
     )
@@ -423,7 +424,7 @@ def test_a_ribbon_cut_by_the_period_keeps_its_dates(base: Tables) -> None:
     assert ribbons[0]["fin"] == _edge(87)
 
 
-def test_a_journal_without_event_in_the_period(base: Tables) -> None:
+def test_a_journal_without_event_in_the_window(base: Tables) -> None:
     rows = changed_world(
         {10: {"journal_types": (JournalEventType.RACE,)}}, journal=False
     )
@@ -776,11 +777,11 @@ def test_a_last_one_day_run_after_a_longer_one_is_not_isolated(base: Tables) -> 
     assert _noon(139) in {line["midi"] for line in hrv.normal_lines}
 
 
-def test_the_ribbons_at_the_edges_of_the_period_and_at_the_same_start(
+def test_the_ribbons_at_the_edges_of_the_window_and_at_the_same_start(
     base: Tables,
 ) -> None:
-    """V13 : une suite qui finit au premier jour de la période, une qui commence au
-    dernier ; une suite d'un type entièrement avant la période, puis une autre du même
+    """V13 : une suite qui finit au premier jour de la Fenêtre, une qui commence au
+    dernier ; une suite d'un type entièrement avant la Fenêtre, puis une autre du même
     type dedans ; deux rubans au même ``debut``, triés par la valeur du type."""
     illness, injury = JournalEventType.ILLNESS, JournalEventType.INJURY
     changes: dict[int, dict[str, Any]] = {
@@ -1214,6 +1215,21 @@ def test_v1_to_v5_the_view_on_a_window(
 
 def _ribbon_day(ribbon: Mapping[str, Any]) -> date:
     return date.fromisoformat(ribbon["debut"][:10])
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "count"),
+    [
+        (date(2000, 5, 22), date(2000, 6, 30), 0),
+        (date(2000, 5, 21), date(2000, 6, 30), 1),
+        (date(2000, 1, 3), date(2000, 5, 21), 140),
+    ],
+    ids=["aucune", "une", "toutes"],
+)
+def test_s2_the_days_in_a_window(first: date, last: date, count: int) -> None:
+    """S2 du brief AN4-2b : les lignes de ``jours`` dont le jour est dans la
+    Fenêtre."""
+    assert days_in_window(world_rows(), Window(first, last)) == count
 
 
 def test_v6_no_row_no_bounds_whatever_the_window(base: Tables) -> None:
