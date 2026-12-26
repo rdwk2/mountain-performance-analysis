@@ -411,7 +411,9 @@ src/mountain_perf/     le code de la bibliothèque
                        references.py (FC, altitude, D+ de référence) ; structure.py
                        (étage 1, en deux temps) ; speed.py (vitesse habituelle τ) ;
                        daily.py (étage 3, le jour) ; window_fit.py (étage 2, la
-                       Fenêtre, la tendance, l'échelle, la courbe de G2)
+                       Fenêtre, la tendance, l'échelle, la courbe de G2) ;
+                       altitude.py (les tranches d'altitude, AN4-2b) ; view.py (la
+                       vue de la page « Montée », AN4-2b)
   ui/                  interface — appelle la bibliothèque, ne calcule rien (M5) ;
                        extra tableau, seul importeur de streamlit (0016)
     app.py             point d'entrée ; PAGES, une ligne par page
@@ -421,10 +423,12 @@ src/mountain_perf/     le code de la bibliothèque
     sortie.py          la page sortie, M5-2 ; la courbe à l'origine, OG-UI
     fenetre.py         la page « La fenêtre », OG-UI
     piste.py           le cache des tables et le contrôle de la Fenêtre, communs aux
-                       pages de la piste, AN4-1 ; importe analyse dans ses fonctions
-                       seulement
+                       pages de la piste, AN4-1 ; les réglages de la montée, AN4-2b ;
+                       importe analyse dans ses fonctions seulement
     recuperation.py    la page récupération, AN2-3 ; sur la Fenêtre, AN4-1 ; importe
                        analyse dans ses fonctions seulement
+    montee.py          la page Montée, AN4-2b ; importe analyse dans ses fonctions
+                       seulement
     q1.py              la page Q1 : la dernière figure de just q1, AN2-3
     q2.py              la page Q2 : le dernier résultat de just q2, AN3-5
   demo/                profils de démo (M5-3, 0022) : personnages, parcours, FIT et export

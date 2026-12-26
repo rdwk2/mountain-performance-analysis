@@ -187,6 +187,22 @@ ouvre l'extra `tableau`.
   hauteur pour chaque nuit sans valeur, et leur compte dans le titre ; le trait gris
   en pied, seul, se voyait mal.
 
+## AN4-2b — la page « Montée » (2026-11-26)
+
+- **Une page, une ligne de `PAGES`** : « Montée » (`ui/montee.py`, `0024`), après
+  « Récupération », une page de la piste listée dans `PISTE_PAGES` ; elle importe
+  `analyse` dans ses fonctions seulement. La vue (les points, les courbes, les
+  phrases) se calcule dans `analyse/ascent/view.py` (règle 7) ; la page n'écrit que
+  les descriptions Vega-Lite et la mise en page.
+- **Les réglages de la montée**, dans la barre latérale sous la Fenêtre, gardés dans
+  des clés de session à part comme elle (`ui/piste.py`), pour les pages suivantes
+  de la montée et du déclin.
+- **Le cache** : l'étage 1 et les tranches d'altitude, sous la provenance des tables
+  et les régimes ; le reste (la Fenêtre, le jour, les points) se recalcule à chaque
+  affichage, en moins d'une seconde.
+- **La page récupération** : une Fenêtre sans aucun jour de `jours` le dit, et la
+  page s'arrête ; ses textes disent « la Fenêtre », plus « la période ».
+
 ## OG-UI — la courbe à l'origine sur les pages (2026-11-13)
 
 Les pages projection et sortie proposent trois sources de courbe : à l'origine (par défaut), sur

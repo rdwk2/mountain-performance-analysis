@@ -3,9 +3,9 @@
 L'interface ([`0016`](../decisions/0016-interface-v0.md)) est une appli Streamlit
 locale, sur `MPA_DATA_DIR`, avec les extras `tableau` et `analyse`. Elle ne calcule rien
 (règle 7 de [`CLAUDE.md`](../../CLAUDE.md)) : ce qu'elle montre vient des fonctions mêmes de
-`mperf` et de la bibliothèque. Six pages : « projection » et « sortie » (M5 ; la courbe
+`mperf` et de la bibliothèque. Sept pages : « projection » et « sortie » (M5 ; la courbe
 à l'origine, OG-UI), « La fenêtre » (OG-UI), « récupération » et « Q1 » (la piste
-analyse, AN2-3), « Q2 » (AN3-5).
+analyse, AN2-3), « Q2 » (AN3-5), « Montée » (AN4-2b).
 
 ```bash
 just ui
@@ -68,6 +68,20 @@ puis `http://localhost:8501` dans le navigateur.
   plage de dates ; 56 jours par défaut, ancrée au dernier jour des données et gardée
   quand on change de page. Exploratoire : aucune alerte, aucun
   verdict. Les tables restent en mémoire tant que leur provenance ne change pas.
+  Une Fenêtre sans aucun jour de la table `jours` (des montées plus récentes que le
+  dernier export Garmin) le dit, au lieu de neuf graphiques vides.
+- **La page « Montée »** : le modèle de la montée
+  ([`0024`](../decisions/0024-modele-de-la-montee.md), section AN4-2b), recalculé à
+  l'affichage depuis `processed/`, sur la même Fenêtre. Trois graphiques : la VAM à
+  FC égale au fil des jours (à la FC de référence et aux deux quartiles de l'année
+  écoulée) ; la VAM selon la FC (la courbe de la Fenêtre, la proportionnelle en
+  repère, la lecture de l'effet de la FC, la couleur de la tendance) ; ce qui change
+  avec l'altitude (la droite, les tranches de 500 m, les montées l'effet de la sortie
+  retiré). Réglages de la montée dans la barre latérale : les régimes, le lissage
+  (28, 56 ou 90 jours), la FC de référence, l'intervalle en bande ou en pointillés.
+  Chaque bande est ponctuelle, à 95 % ; les états (« données insuffisantes », « à
+  cheval sur une rupture d'appareil »…) sont dits. Exploratoire : aucune alerte, aucun
+  verdict.
 - **La page « Q1 »** : la dernière figure écrite par `just q1`, telle quelle, avec sa
   date, et un avertissement si elle ne vient pas des tables actuelles
   ([`0015`](../decisions/0015-figure-de-q1.md), section AN2-3).

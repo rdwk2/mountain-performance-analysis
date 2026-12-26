@@ -16,6 +16,33 @@ Backtest (à partir de M4) : métrique avant → après.
 
 ---
 
+### 2026-12-26 · AN4-2b, la page « Montée »
+La septième page de l'appli : la VAM à FC égale au fil des jours (G1), la VAM selon la FC
+(G2), ce qui change avec l'altitude (G6), sur la Fenêtre commune. Les tranches
+d'altitude de 500 m (`analyse/ascent/altitude.py` : la règle répétée des trois sorties,
+l'écart à la référence lu dans la sortie), la vue et ses phrases
+(`analyse/ascent/view.py`, Python pur), la page (`ui/montee.py`) et ses réglages dans la
+barre latérale (`ui/piste.py`), gardés d'une page à l'autre ; l'étage 1 et les tranches en
+mémoire, une entrée par choix de régimes. La page récupération dit une Fenêtre sans jour,
+et « la Fenêtre » au lieu de « la période ». Les textes (annexe D du brief). Précisions de
+la conception au plan : la clé du contrôle de la FC porte la FC de référence (Streamlit
+ignore un défaut qui change sous la même clé) ; `suite` coupe les courbes de G1 à chaque
+trou ; le jour de la dernière sortie répété en pointillé. Les valeurs du monde F, toutes
+dans leurs tolérances. Sur les versions réduites des cinq profils de démo, la page dit
+qu'il manque des montées, sans graphique. Le rendu n'a pas été regardé dans un
+navigateur : la session ne lance pas l'interface. Vérifié : ruff, mypy et les tests du
+commit avant chaque commit ; les 38 contre-épreuves F1 à F38, en worktrees détachés :
+toutes tuées ; avant le dernier commit, `just check` en une passe sous Windows (`just
+lint`, `just types`, puis pytest avec tous les extras en six lots parallèles de
+fichiers ; trois tests de temps ou de pool de processus rouges sous la charge, verts
+rejoués seuls) : vert, N = 12 829 (réussis et sautés). Une première passe jetée : une
+erreur du lanceur faisait jouer la suite entière à chaque lot.
+Conclusion : le modèle de la montée se lit dans l'appli, chaque état dit par une phrase.
+Rangé dans `src/mountain_perf/analyse/ascent/`, `src/mountain_perf/ui/`,
+`tests/test_analyse_ascent_altitude.py`, `tests/test_analyse_ascent_view.py`,
+`tests/test_ui_montee.py`, `docs/decisions/0024-modele-de-la-montee.md`, branche
+`an4/page-montee`.
+
 ### 2026-11-26 · M6b-3, les correctifs de la relecture
 `main` fusionné dans la branche (la #59, AN4-2a) : deux conflits, `docs/README.md` (`0024`
 puis `0025`) et `docs/JOURNAL.md` (toutes les entrées gardées). Aucun changement sous

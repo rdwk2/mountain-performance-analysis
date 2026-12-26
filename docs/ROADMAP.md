@@ -42,7 +42,7 @@ analyse les données d'entraînement, de récupération et de sommeil de l'athl�
   chaque montée et la demi-heure de FC la plus basse du jour (AN3-3a), le code de
   Q2, sa puissance et ses essais (AN3-3b), sa page (AN3-5). AN4 (les tableaux de
   bord) est commencée : la Fenêtre commune des pages de la piste (AN4-1), la
-  bibliothèque du modèle de la montée (AN4-2a).
+  bibliothèque du modèle de la montée (AN4-2a) et sa page (AN4-2b).
 
 ---
 
@@ -456,5 +456,7 @@ passe (`0019`, section AN4-1). AN4-2a : la bibliothèque du modèle de la monté
 dans la sortie sur toute l'histoire (l'effet de la FC, le déclin selon le D+,
 l'altitude, le régime) et un niveau qui suit le temps, la Fenêtre mêlée à l'histoire
 par un poids, le niveau de chaque jour, la tendance et son échelle, les états.
-Suivront la page sur la montée (AN4-2b), le déclin au fil d'une sortie (AN4-3) et
-une sortie seule (AN4-4). Q3 et Q4 viennent ensuite.
+AN4-2b : la page « Montée » (`0024`, section AN4-2b) : la VAM à FC égale au fil des
+jours, la VAM selon la FC, ce qui change avec l'altitude (la droite et des tranches
+de 500 m lues dans la sortie). Suivront le déclin au fil d'une sortie (AN4-3) et une
+sortie seule (AN4-4). Q3 et Q4 viennent ensuite.
